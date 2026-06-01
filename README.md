@@ -12,6 +12,18 @@ Develop an Automatic Number Plate Recognition (ANPR) system to detect vehicle li
 
 ---
 
+## Quick Start
+
+See **[HOW_TO_RUN.md](HOW_TO_RUN.md)** for setup, commands, and troubleshooting.
+
+```bash
+pip install -r requirements.txt
+python main.py download
+python main.py all
+```
+
+---
+
 ## Milestone 1: Project Setup and Dataset Preparation
 
 ### Tasks
@@ -44,16 +56,16 @@ Project environment configured and dataset prepared inside the `data/` folder.
 - Split dataset into training and testing datasets
 
 ### Deliverable
-Processed dataset ready for ANPR model training.
+Processed dataset ready for ANPR model training (`data/processed/yolo/`).
 
 ---
 
 ## Milestone 3: Model Development and Training
 
 ### Tasks
-- Train license plate detection model (YOLO, SSD, or Faster R-CNN)
+- Train license plate detection model (YOLOv8)
 - Extract detected plate regions
-- Implement OCR model using Tesseract or CRNN
+- Implement OCR model using Tesseract
 - Configure model parameters
 - Train character recognition model
 - Monitor training accuracy and performance
@@ -62,7 +74,7 @@ Processed dataset ready for ANPR model training.
 - Improve character recognition accuracy
 
 ### Deliverable
-Trained ANPR character recognition model.
+Trained ANPR character recognition model (`models/detection/best.pt`).
 
 ---
 
@@ -79,7 +91,7 @@ Trained ANPR character recognition model.
 - Test ANPR performance on unseen vehicle images
 
 ### Deliverable
-Final ANPR character recognition system with performance evaluation.
+Final ANPR character recognition system with performance evaluation (`results/evaluation/`).
 
 ---
 
@@ -93,13 +105,12 @@ Develop an AI-powered Automatic Number Plate Recognition system capable of detec
 
 - Python
 - OpenCV
-- TensorFlow / PyTorch
-- YOLO / Faster R-CNN
+- PyTorch / Ultralytics YOLOv8
 - Tesseract OCR
 - NumPy
 - Pandas
 - Matplotlib
-- Jupyter Notebook
+- scikit-learn
 
 ---
 
@@ -108,18 +119,54 @@ Develop an AI-powered Automatic Number Plate Recognition system capable of detec
 ```text
 anpr-character-recognition/
 │
-├── data/
+├── data/                      # Dataset storage (Kaggle download)
 │   ├── images/
-│   └── annotations/
+│   ├── annotations/
+│   ├── processed/             # YOLO-format splits (generated)
+│   └── README.md
 │
+├── models/                    # Trained model checkpoints
+│   ├── detection/
+│   └── ocr/
+│
+├── results/                   # Outputs, figures, evaluation reports
+│   ├── figures/
+│   ├── evaluation/
+│   ├── predictions/
+│   └── logs/
+│
+├── src/                       # Source code
+│   ├── config.py
+│   ├── download_data.py
+│   ├── preprocessing.py
+│   ├── dataset.py
+│   ├── detection_model.py
+│   ├── ocr_model.py
+│   ├── training.py
+│   ├── evaluation.py
+│   └── utils.py
+│
+├── docs/
+│   └── PROJECT_WORKFLOW.md
 ├── notebooks/
-├── models/
-├── results/
-├── src/
+├── main.py                    # Main execution entry point
+├── HOW_TO_RUN.md              # Step-by-step run instructions
 ├── requirements.txt
-├── README.md
-└── main.py
+└── README.md
 ```
+
+---
+
+## Pipeline Stages
+
+| Stage | Command |
+|-------|---------|
+| Download | `python main.py download` |
+| Preprocess | `python main.py preprocess` |
+| Train | `python main.py train` |
+| Evaluate | `python main.py evaluate` |
+| Predict | `python main.py predict --image <path>` |
+| Full run | `python main.py all` |
 
 ---
 

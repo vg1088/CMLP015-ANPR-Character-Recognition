@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Data (keep folder structure, ignore downloaded files)
+data/images/*
+data/annotations/*
+data/processed/*
+!data/images/.gitkeep
+!data/annotations/.gitkeep
+!data/processed/.gitkeep
+!data/README.md
+
+# Model weights
+models/detection/*.pt
+models/ocr/*
+!models/detection/.gitkeep
+!models/ocr/.gitkeep
+
+# Results
+results/**/*
+!results/**/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+*.log
+
+# Kaggle
+*.zip
